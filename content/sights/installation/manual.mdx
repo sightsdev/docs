@@ -1,6 +1,7 @@
 ---
 title: Manual
 description: Manual Install Guide
+icon: "Terminal"
 ---
 
 ## Requirements
@@ -76,22 +77,22 @@ make && sudo make install
 ```
 
 
-##### 6. Clone SIGHTS
+##### 7. Clone SIGHTS
 ```bash
 sudo git clone https://github.com/sightsdev/sights-v2 /opt/sights-v2 ; cd /opt/sights-v2
 ```
 
-##### 7. Enable corepack
+##### 8. Enable corepack
 ```bash
 sudo corepack enable
 ```
 
-##### 8. Install Node dependencies
+##### 9. Install Node dependencies
 ```bash
 sudo yarn install
 ```
 
-##### 9. Build frontend
+##### 10. Build frontend
 ```bash
 sudo yarn sights:build
 ```
@@ -99,27 +100,27 @@ sudo yarn sights:build
     Ignore the warning about failing to find the svelte-kit config file. It is normal on the first build
 </Callout>
 
-##### 10. Install Python dependencies
+##### 11. Install Python dependencies
 ```bash
 cd server ; sudo uv sync
 ```
 
-##### 11. Copy supervisord config file
+##### 12. Copy supervisord config file
 ```bash
 sudo cp /opt/sights-v2/install/supervisord.conf /etc/supervisor/conf.d/sights-v2.conf
 ```
 
-##### 12. Restart the service
+##### 13. Restart the service
 ```bash
 sudo systemctl restart supervisor
 ```
 
-##### 13. Copy the ttyd service
+##### 14. Copy the ttyd service
 ```bash
 sudo cp /opt/sights-v2/install/ttyd.service /etc/systemd/system/ttyd.service
 ```
 
-##### 14. Enable the sshd and ttyd service
+##### 15. Enable the sshd and ttyd service
 ```bash
 sudo systemctl daemon-reload ; sudo systemctl enable --now sshd ttyd
 ```

@@ -1,13 +1,38 @@
 ---
 title: Navigation
 description: A Guide to using the SIGHTS Interface
+icon: "SquareMenu"
 ---
 
+## Left Side
 
-## System Info & Time
+The left side of the navigation bar provides system information, global time and a timer.
+![](./images/nav_left.png)
 
-## Config Switching
+#### System Resources
+The system resources from left to right are:
+- CPU Utilisation
+- CPU Temperature
+- RAM Utilisaiton
+- Disk Space Used
+- System Uptime
 
-## Popups
+#### Global Clock & Timer
+The timer next to the global clock can be activated with `t`
 
-## Power
+## Center
+
+The `SIGHTS Interface` text is more than just cosmetic. The colour of SIGHTS acts as a status indicator.
+
+#### SIGHTS is fully connected
+The backend is online and responding normally.
+![](./images/status_connected.png)
+
+#### SIGHTS is connecting
+The backend is partially online and some things are responding.
+Extended periods of this could mean the backend is stuck in a degraded state and needs restarting
+![](./images/status_connecting.png)
+
+#### SIGHTS is disconnected
+The backend cannot be reached.
+![](./images/status_disconnected.png)

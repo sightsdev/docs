@@ -1,28 +1,50 @@
 ---
 title: Introduction
 description: Welcome to the SIGHTS Project!
+icon: "Book"
 ---
 
 ![SIGHTS](/logo.svg)
 
-##
-
 # What is SIGHTS?
 
-SIGHTS (SART Integrated GUI and Host Teleoperation Service) is a web based interface developed for SART's robot for competing in RoboCup.
+SIGHTS (S.A.R.T. Integrated GUI and Host Teleoperation Service) is a web-based interface developed for S.A.R.T.'s robot for competing in RoboCup's Rapidly Manufactured Robot Challenge (RMRC). 
 
-It is designed to allow complete control and monitoring of a robot connected over the network.
+It started out as an in-class project between a couple of students in the mid-2010s when S.A.R.T. was in its infancy, and it has since changed hands through many generations of S.A.R.T. to make it what it is today. This documentation covers the complete rewrite of the project (v2), but the legacy docs can be accessed by changing to v1 on the sidebar of these docs.
 
-SIGHTS has hardware support for:
-- Cameras
-- Drive
+# What can SIGHTS do?
+
+SIGHTS is designed to be as versatile as possible when it comes to hardware. 
+
+S.A.R.T. is constantly iterating on our robot and designing new robots annually, meaning we use different hardware very frequently. To make this as easy as possible on the software side, this version of SIGHTS was designed with a full plugin system in mind. SIGHTS is able to import an implementation and the provided libraries, and the rest of the app will interact with that implementation in all of the relevant API calls.
+
+This means that SIGHTS, in its stock form, does not ship with any plugins. We expect you to source from our [plugin repository](https://github.com/sightsdev/plugins) or create your own plugin for your specific hardware (and we would love it if you contributed your plugin to our repo!).
+
+Currently, we have hardware implementation support for:
 - Arm
+- Drive
 - Sensors
 
-it also has a ssh terminal built-in to the interface
+along with cameras (using opencv), which are not included in the plugin implementation, and an Aux plugin structure.
 
-SIGHTS features a full plugin system which provides an abstraction layer for all of the type of plugins. Every type of plugin is expected to conform to a certain structure of functions, and return information in certain ways. This allows full extensibility, whilst keeping a fairly simple structure for the main server.
+SIGHTS will only allow one implementation for Aux, Arm and Drive. Aux plugins serve as an easy way for someone to add hardware that we do not explicitly support, while still being able to control it in the SIGHTS interface. SIGHTS will load the first plugin it finds for these implementations and then ignore any further plugins that list the same implementation. This excludes sensors, where there is no limit.
 
-Out of the box, SIGHTS contains no plugins apart from a Random Sensor plugin for testing.
+# What is built into the SIGHTS Interface?
 
-You can check out our [plugin repository](https://github.com/sightsdev/plugins) to grab the ones you need, or use the Developing section of this documentation to develop your own! Once you are done, feel free to open a Pull Request and contribute your plugin to our repo.
+The SIGHTS interface aims to include everything you could need to configure SIGHTS and the robot it is running on. It displays system resource utilisation and temperature, allowing the operator to monitor the status of the robot's compute.
+
+The interface provides a Logs window for all of the SIGHTS backend logs, and a basic web terminal emulator which will automatically open into SSH, meaning that the robot's operating system cannot be accessed remotely from SIGHTS without a password. Finally, a settings page allows you to configure SIGHTS live. You can also hot-swap configuration files from the navigation bar.
+
+Head over to the `Using the interface` section of this documentation for a full rundown of our GUI features.
+
+# Is SIGHTS open source?
+
+Of course! It always has been and always will be!
+
+The S.A.R.T. team intends to make all of our in-house software that we use FOSS (Free & Open Source Software). This is something that the team has done for most of its life, and will continue to do so.
+
+SIGHTS and all of the related projects we develop are licensed under [The GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.en.html).
+
+# How do I get started?
+
+Use the link below to head over to the Install page!

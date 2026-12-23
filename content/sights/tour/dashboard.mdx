@@ -1,10 +1,34 @@
 ---
 title: Dashboard
 description: A Guide to using the SIGHTS Interface
+icon: "LayoutGrid"
 ---
 
 
 ## Grid System
+The grid system allows for complete control over the dashboard layout. It allows widgets to be moved, resized, overlapped, and configured all in one interface.
+
+### Editing the Grid
+
+Grid Edit mode is toggled using the <Pencil className="inline size-4 align-[-0.125em]" /> in the navigation bar.
+
+When edit mode is active, an array of dots will be shown in the background as a guide for the grid. The widgets are aligned in between the dots, rather than on top of them. 
+
+The `Add Widget` button in the bottom right corner will open a list of all the avaliable widgets.
+![](./images/widget_button.png)
+
+Clicking on any of the widgets will open a configuration menu with every option for that widget. This includes options like the title and what sensor to pull data from.
+![](./images/widget_config.png)
+
+Done will apply the configuration and drop you back to the grid. Pressing anywhere outside the popup will close it and not apply the configuration. The widgets can be reconfigured later when in grid edit mode, using the Config button on each widget.
 
 
-## Profiles
+### Profiles
+Dashboard Profiles allows you to save multiple layouts and swap between them. All profiles are stored in the browser local storage, and can be imported/exported as a json file.
+
+Any changes made to the profile in the grid editor will automatically be saved to the profile as you make them
+
+![](./images/profiles_menu.png)
+
+This menu is accessible using the profiles button when in grid edit mode. The button text will display the current active profile name.
+![](./images/profiles_button.png)

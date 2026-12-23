@@ -5,6 +5,12 @@
   "pages": [
     "---Getting Started---",
     "index",
-    "installation"
+    "installation",
+
+    "---Using the Interface---",
+    "tour/dashboard",
+    "tour/navbar",
+    "tour/popups",
+    "tour/settings"
   ]
 }
