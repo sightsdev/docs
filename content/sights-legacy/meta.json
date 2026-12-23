@@ -1,5 +1,15 @@
 {
   "title": "SIGHTS v1",
   "description": "Documentation for the EOL legacy SIGHTS project.",
-  "root": true
+  "root": true,
+  "pages": [
+    "index",
+    "getting_started",
+    "manual_installation",
+    "extending",
+    "devenv",
+    "config",
+    "network",
+    "js_libs"
+  ]
 }

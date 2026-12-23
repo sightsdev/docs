@@ -1,5 +1,5 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { Pencil, type LucideProps } from 'lucide-react';
+import { List, Terminal, Pencil, type LucideProps } from 'lucide-react';
 import type { MDXComponents } from 'mdx/types';
 
 function Icon({
@@ -20,6 +20,8 @@ export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
     Pencil,
+    Terminal,
+    List,
     ...components,
   } satisfies MDXComponents;
 }

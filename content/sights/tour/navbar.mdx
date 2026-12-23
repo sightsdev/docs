@@ -22,7 +22,7 @@ The timer next to the global clock can be activated with `t`
 
 ## Center
 
-The `SIGHTS Interface` text is more than just cosmetic. The colour of SIGHTS acts as a status indicator.
+The `SIGHTS Interface` text is more than just cosmetic. The colour of SIGHTS acts as a status indicator. Clicking the text will also open an About popup.
 
 #### SIGHTS is fully connected
 The backend is online and responding normally.
@@ -36,3 +36,38 @@ Extended periods of this could mean the backend is stuck in a degraded state and
 #### SIGHTS is disconnected
 The backend cannot be reached.
 ![](./images/status_disconnected.png)
+
+## Right side
+
+The right side of the navigation bar has quick options, access to popup menus, grid edit mode, and power options.
+![](./images/nav_right.png)
+
+#### Drive Speed
+The drive speed option allows you to select a speed between 1-8, which affects what signals the backend sends to your hardware.
+
+Using the keybinds or pressing the indicator on the status bar will open the menu.
+
+![](./images/drive_speed.png)
+
+#### Config Switcher
+The quick config switcher allows you to easily hotswap configuration files. The indicator shows what you are currently using, and expanding the menu shows all of the avaliable config file.
+
+![](./images/config_menu.png)
+
+#### Actions
+
+From left to right, the button actions are:
+
+- Open SSH Terminal
+- Open Logs
+- Open Settings
+- Toggle Grid Edit Mode
+- Theme Toggle (Light/Dark/System)
+- Power Menu
+
+![](./images/poweroff.png)
+
+The power menu contains 3 options.
+- Power off: Normal system shutdown
+- Reboot: Normal system reboot
+- Emergency Stop: Stops all hardware and immediately shuts down the computer, ignoring any init system safety mechanisms. This should only be used if **ABSOLUTELY** neccecary

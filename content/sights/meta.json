@@ -6,11 +6,11 @@
     "---Getting Started---",
     "index",
     "installation",
-
     "---Using the Interface---",
     "tour/dashboard",
     "tour/navbar",
     "tour/popups",
-    "tour/settings"
+    "tour/settings",
+    "---Using the Interface---"
   ]
 }
