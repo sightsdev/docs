@@ -1,7 +1,7 @@
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { appName, gitConfig } from './shared';
-import Image from 'next/image';
-import logoImg from '@/public/logo.png';
+import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
+import { appName, gitConfig } from "./shared";
+import Image from "next/image";
+import logoImg from "@/public/logo.png";
 
 export function baseOptions(): BaseLayoutProps {
   return {

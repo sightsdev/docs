@@ -1,20 +1,6 @@
-import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { List, Terminal, Pencil, type LucideProps } from 'lucide-react';
-import type { MDXComponents } from 'mdx/types';
-
-function Icon({
-  icon: LucideIcon,
-  className,
-  ...props
-}: { icon: React.ComponentType<LucideProps> } & LucideProps) {
-  return (
-    <LucideIcon
-      aria-hidden="true"
-      className={className ?? 'inline size-4 align-[-0.125em]'}
-      {...props}
-    />
-  );
-}
+import defaultMdxComponents from "fumadocs-ui/mdx";
+import { List, Terminal, Pencil } from "lucide-react";
+import type { MDXComponents } from "mdx/types";
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
