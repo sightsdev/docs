@@ -1,0 +1,129 @@
+---
+title: System
+description: Welcome to the SIGHTS Project!
+icon: "MonitorCog"
+---
+
+## `GET /logs`
+
+**Grab logfile content**
+
+#### Behaviour
+
+Returns the complete contents of the log file
+
+#### Responses
+
+- **200**: The operation was successful (`plaintext`)
+
+```plaintext title="Example Response"
+Started server process [649440]
+Waiting for application startup.
+Application startup complete.
+```
+
+## `GET /version`
+
+**Grab the current version**
+
+#### Behaviour
+
+Returns the version of the software in plain text
+
+#### Responses
+
+- **200**: The operation was successful (`plaintext`)
+
+```plain title="Example Response"
+2.0.0-unstable
+```
+
+## `POST /estop`
+
+**Trigger Emergency Stop**
+
+#### Behaviour
+
+Triggers an emergency stop. Sends the stop signal to implementations, and kills the system. It triggers a shutdown that bypasses init system safeties (e.g. waiting for services to stop), so it is risky to use, and thus should only be done if necessary.
+
+#### Responses
+
+- **200**: The operation was successful (`object<string>`)
+
+```json title="Response"
+{
+  "status": "stopped"
+}
+```
+
+## `POST /ping`
+
+**Return Ping delay**
+
+#### Behaviour
+
+Grabs the timestamp that the signal was received and returns it.
+
+#### Responses
+
+- **200**: The operation was successful (`object<number>`)
+
+```json title="Example Response"
+{
+  "timestamp": 2147483648.0
+}
+```
+
+## `POST /poweroff`
+
+**Shuts down the system**
+
+#### Behaviour
+
+Triggers a regular system shutdown
+
+#### Responses
+
+- **200**: The operation was successful (`object<string>`)
+
+```json title="Response"
+{
+  "status": "powered off"
+}
+```
+
+## `POST /reboot`
+
+**Reboots the system**
+
+#### Behaviour
+
+Triggers a regular system reboot
+
+#### Responses
+
+- **200**: The operation was successful (`object<string>`)
+
+```json title="Response"
+{
+  "status": "rebooting"
+}
+```
+
+## `POST /reload`
+
+**Reload the application**
+
+#### Behaviour
+
+Reloads SIGHTS using the current configuration
+
+#### Responses
+
+- **200**: The operation was successful (`object<boolean>`)
+
+```json title="Response"
+{
+  "success": true
+}
+```

@@ -1,0 +1,48 @@
+---
+title: Sensor
+description: Welcome to the SIGHTS Project!
+icon: "ChartSpline"
+---
+
+## `GET /sensor/list/`
+
+**List all avaliable sensors**
+
+#### Behaviour
+
+Lists all configured sensors and global options
+
+#### Responses
+
+- **200**: The operation was successful (`object`)
+
+```json title="Example Response"
+{
+  "random_sensor": {
+    "enabled": true,
+    "mock": false,
+  }
+  "other_sensor": {
+    "enabled": false,
+    "mock": false,
+  }
+}
+```
+
+## `GET /sensor/{sensor_id}`
+
+#### Behaviour
+
+Checks the first 10 `/dev/video{int}` and returns any that opencv was able to
+get a camera stream from.
+
+#### Parameters
+
+| Name        | In   | Type     | Required | Description        |
+| :---------- | :--- | :------- | :------- | :----------------- |
+| `sensor_id` | path | `string` | Yes      | Name of the sensor |
+
+#### Responses
+
+- **200**: The operation was successful
+- **422**: The operation failed (Validation Error)

@@ -1,0 +1,62 @@
+---
+title: Arm
+description: OpenAPI calls for controlling the Arm
+icon: "Hand"
+---
+
+## `POST /arm/home`
+
+**Set all arm servos to home**
+
+#### Behaviour
+
+Runs an asynchronous action to set all arm servos to the predefined home position.
+
+#### Responses
+
+- **200**: The operation was successful
+
+## `POST /arm/preset/{preset}`
+
+**Set all arm servos to a preset**
+
+#### Behaviour
+
+Runs an asynchronous action to set all arm servos to the predefined position of the given preset.
+
+#### Parameters
+
+| Name     | In   | Type     | Required | Description                                    |
+| :------- | :--- | :------- | :------- | :--------------------------------------------- |
+| `preset` | path | `string` | Yes      | Preset name matching the value from the config |
+
+#### Responses
+
+- **200**: The operation was successful<br/>
+- **422**: The operation failed (Validation Error)
+
+## `POST /arm/servo/{servo_name}`
+
+**Move an individual servo on the arm**
+
+#### Behaviour
+
+Asynchronously operates a single servo, moving it incrementally in the specified direction
+
+#### Parameters
+
+| Name         | In   | Type     | Required | Description                            |
+| :----------- | :--- | :------- | :------- | :------------------------------------- |
+| `servo_name` | path | `string` | Yes      | Servo name matching a configured servo |
+
+#### Request Body
+
+| Field       | Type      | Required | Default | Description                                       |
+| :---------- | :-------- | :------- | :------ | :------------------------------------------------ |
+| `direction` | `boolean` | Yes      | -       | Direction to move the servo in (true towards max) |
+| `amount`    | `float`   | No       | `1.8`   | Amount to move the servo by                       |
+
+#### Responses
+
+- **200**: The operation was successful
+- **422**: The operation failed (Validation Error)

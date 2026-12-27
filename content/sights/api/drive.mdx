@@ -1,0 +1,34 @@
+---
+title: Drive
+description: Welcome to the SIGHTS Project!
+icon: "SteeringWheel"
+---
+
+## `POST /drive`
+
+**Drive at given speed**
+
+#### Behaviour
+
+Asynchronously operates the drive function in the provided direction
+
+#### Request Body
+
+| Field   | Type                   | Required | Default | Description                         |
+| :------ | :--------------------- | :------- | :------ | :---------------------------------- |
+| `speed` | `array<integer\|null>` | Yes      | -       | Operation speeds for left and right |
+
+#### Responses
+
+- **200**: The operation was successful
+- **422**: The operation failed (Validation Error)
+
+## `POST /drive/stop`
+
+#### Behaviour
+
+Asynchronously stops the drive function
+
+#### Responses
+
+- **200**: The operation was successful

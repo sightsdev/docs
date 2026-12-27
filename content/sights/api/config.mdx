@@ -1,0 +1,167 @@
+---
+title: Config
+description: Welcome to the SIGHTS Project!
+icon: "FileCog"
+---
+
+## `GET /config/active`
+
+**Get the active config name**
+
+#### Behaviour
+
+Returns the file name of the active configuration file
+
+#### Responses
+
+- **200**: The operation was successful (`object<string>`)
+
+```json title="Example Response"
+{
+  "active_config_file": "Default.toml"
+}
+```
+
+## `GET /config/list`
+
+**List all config files**
+
+#### Behaviour
+
+Returns the filenames of all the available configuration files
+
+#### Responses
+
+- **200**: The operation was successful (`object<string, array<string>>`)
+
+```json title="Example Response"
+{
+  "configs": ["Default.toml", "DemoConfig.toml", "NoSensors.toml"]
+}
+```
+
+## `GET /config/file`
+
+**Get the active config file content**
+
+#### Behaviour
+
+Returns the content of the active configuration file
+
+#### Responses
+
+- **200**: The operation was successful (`object<string, string>`)
+
+```json title="Example Response"
+{
+  "content": "[interface]\nsystem_info.enabled = true\n",
+  "filename": "Default.toml"
+}
+```
+
+## `GET /config/backups`
+
+**List all of the backups**
+
+#### Behaviour
+
+Returns all of the backups, with their filename, timestamp and file size
+
+#### Responses
+
+- **200**: The operation was successful (`object<string, array<object<string, string | integer>> | string>`)
+
+```json title="Example Response"
+{
+  "backups": [
+    {
+      "filename": "Default_20261223_124622.toml",
+      "timestamp": "2026-12-23 12:46:22",
+      "size": "1100"
+    },
+    {
+      "filename": "Default_20261223_124606.toml",
+      "timestamp": "2026-12-23 12:46:06",
+      "size": "1101"
+    }
+  ],
+  "config": "Default.toml"
+}
+```
+
+## `GET /config/backup/{filename}`
+
+**Get the content of a given backup file**
+
+#### Behaviour
+
+Returns the content of the backup file
+
+#### Parameters
+
+| Name       | In   | Type     | Required | Description                                  |
+| :--------- | :--- | :------- | :------- | :------------------------------------------- |
+| `filename` | path | `string` | Yes      | Filename incl. extension (not wrapped in "") |
+
+#### Responses
+
+- **200**: The operation was successful (`object<string, string>`)
+
+```json title="Example Response"
+{
+  "content": "[interface]\nsystem_info.enabled = true\n",
+  "filename": "Default_20261227_180731.toml"
+}
+```
+
+## `POST /config/switch`
+
+**Switch to a given config file**
+
+#### Behaviour
+
+Switches to the given config file
+
+#### Request Body
+
+| Field  | Type     | Required | Default | Description                         |
+| :----- | :------- | :------- | :------ | :---------------------------------- |
+| `file` | `string` | Yes      | -       | Filename of the config to switch to |
+
+#### Responses
+
+- **200**: The operation was successful (`object<boolean>`)
+
+```json title="Response"
+{
+  "success": true
+}
+```
+
+- **422**: The operation failed (Validation Error)
+
+## `POST /config/update`
+
+**Update config file content**
+
+#### Behaviour
+
+Writes the given data to the active config file
+
+#### Request Body
+
+| Field     | Type     | Required | Default | Description                    |
+| :-------- | :------- | :------- | :------ | :----------------------------- |
+| `content` | `string` | Yes      | -       | New Content of the config file |
+
+#### Responses
+
+- **200**: The operation was successful (`object<boolean>`)
+
+```json title="Response"
+{
+  "success": true
+}
+```
+
+- **422**: The operation failed (Validation Error)

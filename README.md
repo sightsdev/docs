@@ -3,6 +3,7 @@
 Contains documentation for:
 
 - SIGHTS v2
+- SIGHTS v1
 - SIGHTSVision
 
 ##
